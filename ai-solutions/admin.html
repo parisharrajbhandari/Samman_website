@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Solutions Portal | Admin Dashboard</title>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for High-End Dashboard Analytics Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-brand">
+                <a href="/" class="logo">
+                    <i class="fa-solid fa-cube text-gold"></i> AI<span>Solutions</span>
+                </a>
+            </div>
+            <ul class="admin-menu">
+                <li>
+                    <a href="#dashboard" class="admin-menu-link active" id="menu-dash-btn">
+                        <i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#inquiries" class="admin-menu-link" id="menu-inq-btn">
+                        <i class="fa-solid fa-inbox"></i> <span>Inquiries</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="admin-sidebar-footer">
+                <a href="#" class="admin-menu-link" id="logout-btn" style="color: #dc3545;">
+                    <i class="fa-solid fa-right-from-bracket"></i> <span>Log Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <div class="admin-header">
+                <div>
+                    <h1 id="admin-welcome">Admin Console</h1>
+                    <p style="color: var(--text-secondary);">Enterprise Inquiry Analysis Systems</p>
+                </div>
+                <div class="header-user" style="display: flex; align-items: center; gap: 1rem;">
+                    <span style="font-weight: 500; font-size: 0.95rem; color: var(--gold-primary);"><i class="fa-solid fa-user-shield"></i> System Admin</span>
+                    <a href="/" class="btn btn-outline" style="padding: 0.5rem 1.2rem; border-radius: 6px; font-size: 0.85rem;"><i class="fa-solid fa-arrow-left"></i> View Site</a>
+                </div>
+            </div>
+
+            <!-- View 1: Dashboard -->
+            <div id="dashboard-view">
+                <!-- Metrics -->
+                <div class="admin-metrics">
+                    <div class="metric-card glass-card">
+                        <div class="metric-header">
+                            <span>TOTAL CLIENT INQUIRIES</span>
+                            <i class="fa-solid fa-inbox metric-icon"></i>
+                        </div>
+                        <div class="metric-value" id="metric-total">0</div>
+                    </div>
+                    <div class="metric-card glass-card">
+                        <div class="metric-header">
+                            <span>NEW INQUIRIES</span>
+                            <i class="fa-solid fa-circle-exclamation metric-icon" style="color: #007bff;"></i>
+                        </div>
+                        <div class="metric-value" id="metric-new" style="color: #007bff;">0</div>
+                    </div>
+                    <div class="metric-card glass-card">
+                        <div class="metric-header">
+                            <span>CONTACTED CLIENTS</span>
+                            <i class="fa-solid fa-phone-volume metric-icon" style="color: #ffc107;"></i>
+                        </div>
+                        <div class="metric-value" id="metric-contacted" style="color: #ffc107;">0</div>
+                    </div>
+                    <div class="metric-card glass-card">
+                        <div class="metric-header">
+                            <span>RESOLVED CASES</span>
+                            <i class="fa-solid fa-circle-check metric-icon" style="color: #28a745;"></i>
+                        </div>
+                        <div class="metric-value" id="metric-resolved" style="color: #28a745;">0</div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="dashboard-grids">
+                    <div class="glass-card">
+                        <h3 class="admin-card-title">Inquiry Timeline (Last 7 Days)</h3>
+                        <div style="position: relative; height: 300px; width: 100%;">
+                            <canvas id="timeline-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="glass-card">
+                        <h3 class="admin-card-title">Inquiries Status Matrix</h3>
+                        <div style="position: relative; height: 300px; width: 100%;">
+                            <canvas id="status-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View 2: Inquiries Table -->
+            <div id="inquiries-view" style="display: none;">
+                <div class="glass-card" style="padding: 2rem;">
+                    <div class="admin-card-title">
+                        <h3>Client Inquiries Database</h3>
+                        <button id="export-csv-btn" class="btn btn-outline" style="padding: 0.5rem 1.2rem; font-size: 0.85rem; border-radius: 6px;">
+                            <i class="fa-solid fa-file-csv"></i> Export CSV
+                        </button>
+                    </div>
+
+                    <!-- Filter / Search bar -->
+                    <div class="inquiries-actions-bar">
+                        <div class="search-wrapper">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="inquiry-search" class="form-control search-input" placeholder="Search by name, company, email...">
+                        </div>
+                        <div style="display: flex; gap: 1rem; align-items: center;">
+                            <label style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 500;">Filter Status:</label>
+                            <select id="status-filter" class="form-control" style="width: 150px; padding: 0.5rem 1rem;">
+                                <option value="all">All Inquiries</option>
+                                <option value="New">New</option>
+                                <option value="Contacted">Contacted</option>
+                                <option value="Resolved">Resolved</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Database Table -->
+                    <div class="table-wrapper">
+                        <table class="admin-table" id="inquiries-table">
+                            <thead>
+                                <tr>
+                                    <th>Client Name</th>
+                                    <th>Work Email</th>
+                                    <th>Company</th>
+                                    <th>Country</th>
+                                    <th>Submission Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inquiries-tbody">
+                                <!-- Dynamic contents seeded via JS -->
+                                <tr>
+                                    <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 3rem;">
+                                        <i class="fa-solid fa-spinner fa-spin" style="font-size: 1.5rem; margin-bottom: 0.8rem; display: block; color: var(--gold-primary);"></i>
+                                        Querying database records...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Inquiry Details Modal -->
+    <div class="modal" id="details-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Client Inquiry Details</h3>
+                <div class="modal-close" id="modal-close-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="form-group-row">
+                    <div class="modal-detail-row">
+                        <div class="modal-detail-label">Client Name</div>
+                        <div class="modal-detail-val" id="modal-val-name">-</div>
+                    </div>
+                    <div class="modal-detail-row">
+                        <div class="modal-detail-label">Work Email</div>
+                        <div class="modal-detail-val" id="modal-val-email">-</div>
+                    </div>
+                </div>
+                <div class="form-group-row">
+                    <div class="modal-detail-row">
+                        <div class="modal-detail-label">Phone Number</div>
+                        <div class="modal-detail-val" id="modal-val-phone">-</div>
+                    </div>
+                    <div class="modal-detail-row">
+                        <div class="modal-detail-label">Company Name</div>
+                        <div class="modal-detail-val" id="modal-val-company">-</div>
+                    </div>
+                </div>
+                <div class="form-group-row">
+                    <div class="modal-detail-row">
+                        <div class="modal-detail-label">Country</div>
+                        <div class="modal-detail-val" id="modal-val-country">-</div>
+                    </div>
+                    <div class="modal-detail-row">
+                        <div class="modal-detail-label">Job Title</div>
+                        <div class="modal-detail-val" id="modal-val-job-title">-</div>
+                    </div>
+                </div>
+                <div class="modal-detail-row">
+                    <div class="modal-detail-label">Project Details / Message Scope</div>
+                    <div class="modal-detail-val" id="modal-val-details" style="background-color: var(--bg-primary); border: 1px solid rgba(255,255,255,0.05); padding: 1.2rem; border-radius: 8px; max-height: 150px; overflow-y: auto; white-space: pre-wrap; margin-top: 0.3rem;">-</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="status-updater">
+                    <label for="modal-status-select">Update Status:</label>
+                    <select id="modal-status-select" class="status-select">
+                        <option value="New">New</option>
+                        <option value="Contacted">Contacted</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" id="modal-close-action" style="padding: 0.5rem 1.5rem; border-radius: 6px; font-size: 0.85rem;">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Controller Script -->
+    <script src="admin.js"></script>
+</body>
+</html>

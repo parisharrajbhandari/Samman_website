@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-Solutions - Enterprise AI platforms showcasing services, innovative projects, events, and intelligent employee experience solutions.">
+    <title>AI-Solutions | Pioneer in Digital Employee Experience</title>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <div class="container navbar">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-cube text-gold"></i> AI<span>Solutions</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#testimonials">Feedback</a></li>
+                <li><a href="#blog">Articles</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="/admin" class="btn btn-outline" style="padding: 0.5rem 1.2rem; margin-left: 1rem;"><i class="fa-solid fa-user-shield"></i> Portal</a></li>
+            </ul>
+            <div class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="project-category">Intelligence Redefined</div>
+                <h1>Architecting the <span class="gold-text">Digital Employee</span> Experience</h1>
+                <p>Deploy custom LLMs, smart internal workflows, and predictive analytics that optimize employee satisfaction, streamline collaboration, and drive enterprise growth.</p>
+                <div class="hero-btns">
+                    <a href="#contact" class="btn btn-primary">Get Started <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i></a>
+                    <a href="#services" class="btn btn-outline">Our Solutions</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-glow-sphere"></div>
+                <div class="hero-cube"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">
+                <div class="project-category">Core Expertise</div>
+                <h2>Tailored AI <span class="gold-text">Services</span></h2>
+                <p>We build systems designed to seamlessly interface with your existing database and processes to maximize efficiency.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card glass-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3>AI Consulting & Strategy</h3>
+                    <p>Unlock high-ROI AI opportunities. We analyze your digital operations and draft custom roadmaps for technology adoption.</p>
+                </div>
+                <div class="service-card glass-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h3>Custom LLMs & Agents</h3>
+                    <p>Access your internal knowledge secure and instant. We train context-aware conversational bots for search and support.</p>
+                </div>
+                <div class="service-card glass-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+                    <h3>Workflow Automation</h3>
+                    <p>Eradicate manual data entries and repeated workflows. Integrate agentic chains to autonomously resolve tier-1 business tasks.</p>
+                </div>
+                <div class="service-card glass-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3>Predictive Analytics</h3>
+                    <p>Stay ahead of trends. Utilize advanced regression and classification algorithms to forecast sales, demands, and retention.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" style="background-color: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-title">
+                <div class="project-category">Case Studies</div>
+                <h2>Proven <span class="gold-text">Innovations</span></h2>
+                <p>Explore some of the high-performance software environments we've developed for our global partners.</p>
+            </div>
+
+            <!-- Categories Tabs -->
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="nlp">NLP & GenAI</button>
+                <button class="filter-btn" data-filter="automation">Automation</button>
+                <button class="filter-btn" data-filter="analytics">Data Analytics</button>
+            </div>
+
+            <div class="projects-grid" id="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card glass-card" data-category="analytics">
+                    <div class="project-img-wrapper">
+                        <div class="project-img-placeholder">
+                            <i class="fa-solid fa-satellite-dish"></i>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <span class="project-category">Data Analytics</span>
+                        <h3>Project Aera</h3>
+                        <p>A smart manufacturing analytics grid predicting equipment failures, managing pipeline stress, and cutting maintenance costs.</p>
+                        <div class="project-stats">
+                            <span>Downtime reduced: <strong>30%</strong></span>
+                            <span>Client: <strong>HeavyInd Inc.</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card glass-card" data-category="nlp">
+                    <div class="project-img-wrapper">
+                        <div class="project-img-placeholder">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <span class="project-category">NLP & GenAI</span>
+                        <h3>Project Titan</h3>
+                        <p>Enterprise search platform indexing legal data using vector embeddings, letting legal teams draft compliance reports instantly.</p>
+                        <div class="project-stats">
+                            <span>Time saved: <strong>75%</strong></span>
+                            <span>Client: <strong>Apex Legal</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card glass-card" data-category="automation">
+                    <div class="project-img-wrapper">
+                        <div class="project-img-placeholder">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <span class="project-category">Automation</span>
+                        <h3>Project Chronos</h3>
+                        <p>An autonomous customer ticket routing system, communicating directly with shipping APIs to process refunds and tracking details.</p>
+                        <div class="project-stats">
+                            <span>Resolution Rate: <strong>85%</strong></span>
+                            <span>Client: <strong>G-Retail</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials / Customer Feedback Section -->
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <div class="project-category">Client Success</div>
+                <h2>What Leaders <span class="gold-text">Say About Us</span></h2>
+                <p>Read about the business impacts realized by technology officers and employee experience experts.</p>
+            </div>
+            
+            <div class="testimonials-carousel-container">
+                <div class="testimonial-track" id="testimonial-track">
+                    <!-- Slide 1 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-content">
+                            "AI-Solutions completely redefined our intranet search. Project Titan handles our document reviews in minutes rather than days. The luxury dark styling and easy API structure are top class."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">MS</div>
+                            <div class="author-info">
+                                <h4>Marcus Sterling</h4>
+                                <p>Chief Information Officer, Apex Legal</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-content">
+                            "The predictive model built for Project Aera saved us millions in machinery repairs last quarter. Their team's expertise in combining sensors data with deep learning is unmatched."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">EL</div>
+                            <div class="author-info">
+                                <h4>Elena Rostova</h4>
+                                <p>VP of Operations, HeavyInd Inc.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Carousel Navigation Dots -->
+                <div class="carousel-dots" id="carousel-dots">
+                    <div class="carousel-dot active" data-index="0"></div>
+                    <div class="carousel-dot" data-index="1"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog/Articles Section -->
+    <section id="blog" style="background-color: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-title">
+                <div class="project-category">Knowledge Base</div>
+                <h2>Insights & <span class="gold-text">Innovations</span></h2>
+                <p>Read our recent articles on deploying secure, ethical, and high-impact machine learning systems.</p>
+            </div>
+            <div class="articles-grid">
+                <!-- Article 1 -->
+                <div class="article-card glass-card">
+                    <div class="article-meta">
+                        <span><i class="fa-regular fa-calendar"></i> June 24, 2026</span>
+                        <span><i class="fa-regular fa-user"></i> AI Team</span>
+                    </div>
+                    <h3>The Future of AI in Enterprise Digital Employee Experience</h3>
+                    <p>How agentic systems are shifting from simple query answering to actively assisting staff in task execution.</p>
+                    <a href="#contact" class="read-more-link">Read Inquiry Scope <i class="fa-solid fa-chevron-right"></i></a>
+                </div>
+                <!-- Article 2 -->
+                <div class="article-card glass-card">
+                    <div class="article-meta">
+                        <span><i class="fa-regular fa-calendar"></i> May 18, 2026</span>
+                        <span><i class="fa-regular fa-user"></i> Data Research</span>
+                    </div>
+                    <h3>Why Hybrid Intelligence is the Next Phase of Automation</h3>
+                    <p>Keeping humans in the loop remains critical for handling edge cases in enterprise level AI workflows.</p>
+                    <a href="#contact" class="read-more-link">Read Inquiry Scope <i class="fa-solid fa-chevron-right"></i></a>
+                </div>
+                <!-- Article 3 -->
+                <div class="article-card glass-card">
+                    <div class="article-meta">
+                        <span><i class="fa-regular fa-calendar"></i> April 05, 2026</span>
+                        <span><i class="fa-regular fa-user"></i> Consulting Group</span>
+                    </div>
+                    <h3>Structuring Data for AI Readiness: A Guide for CXOs</h3>
+                    <p>A checklist for audit steps needed before importing legacy unstructured records into modern vector stores.</p>
+                    <a href="#contact" class="read-more-link">Read Inquiry Scope <i class="fa-solid fa-chevron-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events">
+        <div class="container">
+            <div class="section-title">
+                <div class="project-category">Corporate Events</div>
+                <h2>Upcoming <span class="gold-text">Events & Forums</span></h2>
+                <p>Join us at these global summits to talk with our lead researchers and test our live platform dashboards.</p>
+            </div>
+            <div class="events-list">
+                <!-- Event 1 -->
+                <div class="event-item glass-card">
+                    <div class="event-date">
+                        <span class="event-day">14</span>
+                        <span class="event-month">Sep</span>
+                    </div>
+                    <div class="event-info">
+                        <h3>Global AI & Innovation Summit 2026</h3>
+                        <p>Keynote Presentation: "DEX Architectures: Elevating Internal Employee Efficiency with RAG Systems". Learn how modern workflows scale.</p>
+                        <div class="event-location">
+                            <i class="fa-solid fa-location-dot"></i> Moscone Center, SF & Live-streamed
+                        </div>
+                    </div>
+                    <a href="#contact" class="btn btn-outline">RSVP Space</a>
+                </div>
+                <!-- Event 2 -->
+                <div class="event-item glass-card">
+                    <div class="event-date">
+                        <span class="event-day">28</span>
+                        <span class="event-month">Oct</span>
+                    </div>
+                    <div class="event-info">
+                        <h3>Enterprise Automation Workshop</h3>
+                        <p>A technical hands-on masterclass focusing on security protocols and database setup for custom multi-agent environments.</p>
+                        <div class="event-location">
+                            <i class="fa-solid fa-location-dot"></i> Virtual Webinar Room
+                        </div>
+                    </div>
+                    <a href="#contact" class="btn btn-outline">Register Free</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="contact-section" style="background-color: var(--bg-secondary);">
+        <div class="container contact-grid">
+            <div class="contact-info-container">
+                <div class="project-category">Inquiry Form</div>
+                <h2>Connect <span class="gold-text">With Us</span></h2>
+                <p>Let's plan your company's next innovation. Fill out this brief form and our solution engineers will schedule a private consultation within 24 hours.</p>
+                <ul class="contact-details-list">
+                    <li class="contact-detail-item">
+                        <div class="contact-detail-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="contact-detail-text">
+                            <h4>Email Us</h4>
+                            <p>solutions@ai-solutions.co</p>
+                        </div>
+                    </li>
+                    <li class="contact-detail-item">
+                        <div class="contact-detail-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="contact-detail-text">
+                            <h4>Call Sales</h4>
+                            <p>+1 (800) 555-GOLD</p>
+                        </div>
+                    </li>
+                    <li class="contact-detail-item">
+                        <div class="contact-detail-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="contact-detail-text">
+                            <h4>Corporate HQ</h4>
+                            <p>88 Golden Gate Blvd, San Francisco, CA</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="contact-form-container glass-card">
+                <div class="form-alert" id="form-alert"></div>
+                <form id="contact-form">
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" class="form-control" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Work Email *</label>
+                            <input type="email" id="email" class="form-control" placeholder="john@company.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="+1 (555) 123-4567">
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Company Name</label>
+                            <input type="text" id="company" class="form-control" placeholder="Enter Company Name">
+                        </div>
+                    </div>
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="country">Country</label>
+                            <input type="text" id="country" class="form-control" placeholder="e.g. United States">
+                        </div>
+                        <div class="form-group">
+                            <label for="job_title">Job Title</label>
+                            <input type="text" id="job_title" class="form-control" placeholder="e.g. CTO">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="job_details">Project Requirements / Inquiry Details *</label>
+                        <textarea id="job_details" class="form-control" placeholder="Briefly describe your objectives, data challenges, or timeline..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        Submit Secure Inquiry <i class="fa-solid fa-paper-plane" style="margin-left: 8px;"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <i class="fa-solid fa-cube text-gold"></i> AI<span>Solutions</span>
+                </a>
+                <p>Innovative digital employee experience platforms utilizing secure, customized models for next-generation enterprises.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Our System</h3>
+                <ul>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#projects">Case Studies</a></li>
+                    <li><a href="#blog">Resources</a></li>
+                    <li><a href="#events">Upcoming Events</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Portal Access</h3>
+                <ul>
+                    <li><a href="/admin">Secure Admin Panel</a></li>
+                    <li><a href="/login">Portal Authentication</a></li>
+                    <li><a href="#contact">Contact Relations</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 AI-Solutions Corporation. All Rights Reserved.</p>
+            <p><a href="/admin"><i class="fa-solid fa-lock" style="margin-right: 5px;"></i> Admin Sign In</a></p>
+        </div>
+    </footer>
+
+    <!-- Floating Virtual Assistant Widget -->
+    <div class="chat-widget-container">
+        <!-- Bubble Icon -->
+        <div class="chat-bubble" id="chat-bubble">
+            <i class="fa-solid fa-comment-dots"></i>
+        </div>
+        <!-- Chat Drawer -->
+        <div class="chat-drawer" id="chat-drawer">
+            <!-- Header -->
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-avatar">AI</div>
+                    <div class="chat-title">
+                        <h4>AI-Solutions Assistant</h4>
+                        <span>Online</span>
+                    </div>
+                </div>
+                <div class="chat-close" id="chat-close">
+                    <i class="fa-solid fa-xmark"></i>
+                </div>
+            </div>
+            <!-- Messages List -->
+            <div class="chat-messages" id="chat-messages">
+                <div class="chat-msg bot">
+                    Hello! I'm the **AI-Solutions Virtual Assistant**. 👋<br><br>
+                    I can assist you with details about our core **Services**, past **Projects**, upcoming **Events**, or guide you to **Contact Us**. What are you interested in exploring?
+                </div>
+            </div>
+            <!-- Quick Chips -->
+            <div class="chat-suggestions">
+                <div class="chat-chip" onclick="sendSuggestion('Services')">💡 Services</div>
+                <div class="chat-chip" onclick="sendSuggestion('Projects')">📁 Projects</div>
+                <div class="chat-chip" onclick="sendSuggestion('Events')">📅 Events</div>
+                <div class="chat-chip" onclick="sendSuggestion('Contact')">📧 Contact Us</div>
+            </div>
+            <!-- Input Row -->
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="chat-input" placeholder="Type a question...">
+                <button class="chat-send-btn" id="chat-send-btn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Front Script -->
+    <script src="app.js"></script>
+</body>
+</html>

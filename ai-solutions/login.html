@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Solutions Portal | Authentication</title>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+    <div class="login-card glass-card">
+        <a href="/" class="login-logo">
+            <i class="fa-solid fa-cube text-gold"></i> AI<span>Solutions</span>
+        </a>
+        <div style="margin-top: 1.5rem;">
+            <h2>Secure Admin Login</h2>
+            <p>Access the inquiry tracking database & metrics</p>
+        </div>
+
+        <div class="form-alert error" id="login-error-alert" style="display: none;"></div>
+
+        <form id="login-form">
+            <div class="form-group" style="text-align: left;">
+                <label for="username">Admin Username</label>
+                <div style="position: relative;">
+                    <i class="fa-solid fa-user" style="position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%); color: var(--gold-primary);"></i>
+                    <input type="text" id="username" class="form-control" placeholder="Enter username" style="padding-left: 2.8rem;" required autocomplete="username">
+                </div>
+            </div>
+            <div class="form-group" style="text-align: left; margin-bottom: 2rem;">
+                <label for="password">Security Password</label>
+                <div style="position: relative;">
+                    <i class="fa-solid fa-lock" style="position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%); color: var(--gold-primary);"></i>
+                    <input type="password" id="password" class="form-control" placeholder="Enter password" style="padding-left: 2.8rem;" required autocomplete="current-password">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; border-radius: 8px;">
+                Verify Identity <i class="fa-solid fa-shield" style="margin-left: 8px;"></i>
+            </button>
+        </form>
+
+        <div style="margin-top: 2rem;">
+            <a href="/" style="color: var(--text-secondary); text-decoration: none; font-size: 0.85rem; transition: var(--transition-smooth);" onmouseover="this.style.color='#d4af37'" onmouseout="this.style.color='#a0a0a0'">
+                <i class="fa-solid fa-arrow-left"></i> Return to Public Site
+            </a>
+        </div>
+    </div>
+
+    <!-- Login Authentication Handling -->
+    <script>
+        // Check session first, if already authenticated, redirect to /admin
+        fetch('/api/admin/status')
+            .then(res => res.json())
+            .then(data => {
+                if (data.authenticated) {
+                    window.location.href = '/admin';
+                }
+            });
+
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const errAlert = document.getElementById('login-error-alert');
+            errAlert.style.display = 'none';
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            fetch('/api/admin/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ username, password })
+            })
+            .then(async res => {
+                const data = await res.json();
+                if (res.ok) {
+                    window.location.href = '/admin';
+                } else {
+                    errAlert.textContent = data.error || 'Login failed';
+                    errAlert.style.display = 'block';
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                errAlert.textContent = 'A connection error occurred. Try again.';
+                errAlert.style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>
